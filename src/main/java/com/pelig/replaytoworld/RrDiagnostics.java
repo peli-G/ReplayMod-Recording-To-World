@@ -1,10 +1,11 @@
 package com.pelig.replaytoworld;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.gui.screens.Screen;
 
 public final class RrDiagnostics {
 
@@ -39,12 +40,11 @@ public final class RrDiagnostics {
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (!isDiagnosticScreenOnInit(screen)) return;
             ScreenKeyboardEvents.allowKeyPress(screen).register((s, keyEvent) -> {
-                int mods = keyEvent.modifiers();
-                boolean chord = (mods & GLFW.GLFW_MOD_CONTROL) != 0 && (mods & GLFW.GLFW_MOD_SHIFT) != 0;
-                if (chord && keyEvent.key() == GLFW.GLFW_KEY_D) {
+                boolean chord = keyEvent.hasControlDown() && keyEvent.hasShiftDown();
+                if (chord && keyEvent.key() == InputConstants.KEY_D) {
                     toggle();
                 }
-                if (chord && keyEvent.key() == GLFW.GLFW_KEY_F) {
+                if (chord && keyEvent.key() == InputConstants.KEY_F) {
                     RrDeveloperMode.toggle();
                 }
                 return !chord;
@@ -82,11 +82,8 @@ public final class RrDiagnostics {
         net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
         net.minecraft.client.gui.screens.Screen current = minecraft.screen;
         if (!isDiagnosticScreen(current)) return false;
-        boolean ctrl = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
-                || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
-        boolean shift = GLFW.glfwGetKey(window, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-                || GLFW.glfwGetKey(window, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-        return ctrl && shift;
+        // No raw GLFW window polling (gone under SDL) - the engine already tracks this itself.
+        return Screen.hasControlDown() && Screen.hasShiftDown();
     }
 
     public static void drawLabel(GuiGraphics guiGraphics, Font font, int screenHeight) {
