@@ -37,10 +37,10 @@ this\.minecraft\.options\.touchscreen\(\)\.get\(\) \|\| hovered	hovered
 \(mods & GLFW\.GLFW_MOD_CONTROL\) != 0 && \(mods & GLFW\.GLFW_MOD_SHIFT\) != 0	keyEvent.hasControlDown() && keyEvent.hasShiftDown()
 keyEvent\.key\(\) == GLFW\.GLFW_KEY_D	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_D
 keyEvent\.key\(\) == GLFW\.GLFW_KEY_F	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_F
-GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_CONTROL\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LEFT_CONTROL)
-GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_CONTROL\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT_CONTROL)
-GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_SHIFT\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LEFT_SHIFT)
-GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_SHIFT\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RIGHT_SHIFT)
+GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_CONTROL\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LCONTROL)
+GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_CONTROL\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RCONTROL)
+GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_SHIFT\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_LSHIFT)
+GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_SHIFT\) == GLFW\.GLFW_PRESS	com.mojang.blaze3d.platform.InputConstants.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_RSHIFT)
 # 26.3: block palette entries can use "id"/"properties" and lists can mix plain names with compounds.
 if \(typeOf\(o\) != elemType\) throw new IllegalArgumentException\("Mixed list"\);	if (typeOf(o) != elemType) { elemType = 10; break; }
 for \(Object o : list\) writePayload\(out, o\);	for (Object o : list) writePayload(out, elemType == 10 && (typeOf(o) != 10 || (o instanceof Map<?, ?> om10 && om10.size() == 1 && om10.containsKey(""))) ? Map.of("", o) : o);
