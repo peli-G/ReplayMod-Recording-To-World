@@ -33,3 +33,11 @@ this\.minecraft\.options\.touchscreen\(\)\.get\(\) \|\| hovered	hovered
 \.getSkyUpdates\(\)	.skyUpdates()
 \.getBlockUpdates\(\)	.blockUpdates()
 \.getBlockEntitiesTagsConsumer\(cx, cz\)\.accept\(	.forEachBlockEntityTag(cx, cz,
+# 26.3: GLFW was replaced by SDL3, so RrDiagnostics' raw GLFW key/modifier checks are rewritten here instead of in shared source.
+\(mods & GLFW\.GLFW_MOD_CONTROL\) != 0 && \(mods & GLFW\.GLFW_MOD_SHIFT\) != 0	net.minecraft.client.gui.screens.Screen.hasControlDown() && net.minecraft.client.gui.screens.Screen.hasShiftDown()
+keyEvent\.key\(\) == GLFW\.GLFW_KEY_D	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_D
+keyEvent\.key\(\) == GLFW\.GLFW_KEY_F	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_F
+boolean ctrl = GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_CONTROL\) == GLFW\.GLFW_PRESS	boolean ctrl = net.minecraft.client.gui.screens.Screen.hasControlDown();
+\|\| GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_CONTROL\) == GLFW\.GLFW_PRESS;
+boolean shift = GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_LEFT_SHIFT\) == GLFW\.GLFW_PRESS	boolean shift = net.minecraft.client.gui.screens.Screen.hasShiftDown();
+\|\| GLFW\.glfwGetKey\(window, GLFW\.GLFW_KEY_RIGHT_SHIFT\) == GLFW\.GLFW_PRESS;
