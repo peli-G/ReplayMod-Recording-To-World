@@ -34,6 +34,7 @@ this\.minecraft\.options\.touchscreen\(\)\.get\(\) \|\| hovered	hovered
 \.getBlockUpdates\(\)	.blockUpdates()
 \.getBlockEntitiesTagsConsumer\(cx, cz\)\.accept\(	.forEachBlockEntityTag(cx, cz,
 # 26.3: GLFW was replaced by SDL3, so RrDiagnostics' raw GLFW key/modifier checks are rewritten here instead of in shared source.
+import org\.lwjgl\.glfw\.GLFW;	
 \(mods & GLFW\.GLFW_MOD_CONTROL\) != 0 && \(mods & GLFW\.GLFW_MOD_SHIFT\) != 0	keyEvent.hasControlDown() && keyEvent.hasShiftDown()
 keyEvent\.key\(\) == GLFW\.GLFW_KEY_D	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_D
 keyEvent\.key\(\) == GLFW\.GLFW_KEY_F	keyEvent.key() == com.mojang.blaze3d.platform.InputConstants.KEY_F
